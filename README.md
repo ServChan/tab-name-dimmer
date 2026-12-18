@@ -1,51 +1,144 @@
-<p align="center"><img src="src/client/resources/assets/tabnamedimmer/icon.png" width="96" alt="Плитка Tab Name Dimmer: выделенная строка в списке игроков"></p>
+<p align="center"><img src="src/client/resources/assets/tabnamedimmer/icon.png" width="96" alt="Tab Name Dimmer icon"></p>
 
 # Tab Name Dimmer
 
-Найди своих в длинном списке игроков. Tab Name Dimmer выделяет нужные имена, поднимает их наверх, а остальной список делает тише. Это клиентский мод: на сервер ничего ставить не нужно.
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-brightgreen?style=flat-square&logo=minecraft)](README.md)
+[![Platform](https://img.shields.io/badge/Platform-Fabric-blue?style=flat-square&logo=fabric)](README.md)
+[![Java Target](https://img.shields.io/badge/Java-25-orange?style=flat-square&logo=openjdk)](README.md)
+[![Mod Version](https://img.shields.io/badge/Version-1.2.3-purple?style=flat-square)](README.md)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-**Minecraft 26.3 · Fabric · Java 25 · Client**
+Client-side Fabric mod that organizes tracked players into global or per-server groups, then dims, filters, sorts, outlines, or shows them in a configurable Tab/HUD view, with an AFK detector and a line-of-sight cache.
 
-[Быстрый старт](#быстрый-старт) · [Руководство](docs/USER_GUIDE_RU.md) · [English guide](docs/USER_GUIDE_EN.md) · [Изменения](CHANGELOG.md)
+**Руководство / User guide:** [Русский](docs/USER_GUIDE_RU.md) · [English](docs/USER_GUIDE_EN.md)
 
-![Схема PhotoCraft: в режиме плавной сортировки отслеживаемые игроки подняты наверх и выделены на фоне остальных](docs/media/01-tab-focus.png)
+## Русский
 
-*Иллюстрация, не скриншот игры. Выделение на схеме янтарное; в игре цвет задает группа.*
+### Что это
 
-## Быстрый старт
+`Tab Name Dimmer` (mod id `tabnamedimmer`) — клиентский Fabric-мод для Minecraft 26.3, настраивающий отображение игроков в списке Tab и на HUD: группы (друзья, соклановцы, враги, модераторы), затемнение незнакомцев, фильтрация списка и подсветка силуэтов в мире.
 
-1. Установи [Fabric Loader](https://fabricmc.net/use/installer/) **0.19.3 или новее** и [Fabric API](https://modrinth.com/mod/fabric-api) **0.161.0+26.3**. Игровой JAR положи в папку mods. Для настроек добавь [Mod Menu](https://modrinth.com/mod/modmenu).
-2. В **Mod Menu → Tab Name Dimmer → Настройки → Группы и профили** выбери группу слева. Добавь точные имена друзей или маски вроде `Clan_*`.
-3. Сохрани изменения и на сервере открой **Tab**, затем удерживай **Shift**. В режиме плавной сортировки отслеживаемые имена поднимутся, остальные потускнеют.
+### Возможности
 
-## Три способа смотреть список
+- **Группировка игроков** по категориям с отдельными цветами и приоритетами;
+- **Затемнение**: приглушает яркость имён игроков не из вашего списка отслеживания;
+- **3 режима отображения**: плавная сортировка Tab, фильтр только отслеживаемых игроков и отдельный настраиваемый HUD;
+- **Подсветка силуэтов в мире**: цветное свечение соклановцев/союзников в пределах видимости;
+- **Разделение по серверам**: индивидуальные списки групп для каждого сервера и глобальный список друзей;
+- **Уведомления**: полные или краткие `[+]/[-]`, раздельно включаемые звуки входа/выхода;
+- **AFK-фильтр**: серверные AFK-маркеры можно оставить, переместить в конец списка или скрыть (ваниль показывает не более 80 записей, поэтому режим «В конец» при большом онлайне отдаёт видимые места активным игрокам);
+- **Маски ников**: `Clan_*` (любой текст) и `Bot?` (один символ) добавляют в группу всех подходящих игроков;
+- ограниченная карта сущностей против утечек памяти; без дискового I/O в тике и рендере — изменения файла конфига отслеживаются в фоновом потоке, render-пути читают готовый снимок и индекс совпадений; атомарное сохранение с резервной копией `.bak`, которая восстанавливается и при повреждении, и при удалении основного файла.
 
-| Режим | Что видно |
-| --- | --- |
-| Плавная сортировка | Нужные игроки наверху; остальные остаются в списке, но затемняются. |
-| Только отслеживаемые | В Tab остаются только участники включенных групп. |
-| Отдельный список | Отслеживаемые имена вынесены в компактный HUD; обычный Tab не меняется. |
+### Управление
 
-Вместо удержания Shift можно удерживать назначенную клавишу или переключать эффект одним нажатием. По умолчанию назначенная клавиша **Left Alt**. Цвет имени, контур и прозрачность в мире настраиваются по группам. AFK можно оставить, перенести в конец или скрыть.
+| Действие | Клавиша по умолчанию | Переназначение |
+|---|---|---|
+| Активировать Tab Name Dimmer | удержание `Shift` (режим настраивается); назначаемая клавиша — `Left Alt` | Настройки → Управление → Tab Name Dimmer |
 
-## Профиль на каждый сервер
+Режим активации (удержание `Shift`, удержание клавиши или переключение) выбирается в настройках. Экран настроек — через **Mod Menu**.
 
-Глобальные группы работают по умолчанию. Если у сервера есть собственный профиль, он полностью заменяет глобальный на этом сервере, а не дополняет его. При совпадении с несколькими группами побеждает группа с большим приоритетом. При равном приоритете берется группа выше в списке.
+### Группы
 
-![Схема PhotoCraft: профиль сервера заменяет глобальный, а не смешивает группы](docs/media/02-profiles.png)
+- Если игрок подходит под несколько включённых групп, действует группа с наибольшим приоритетом; при равном приоритете — та, что выше в списке. Порядок меняется кнопками «Выше»/«Ниже», приоритет — кнопками `-`/`+` (с `Shift` шаг 10, щелчок по значению сбрасывает на 0).
+- Кнопки `<`/`>` переключают группы, «Дублировать» копирует группу вместе с участниками, удаление группы и серверного профиля требует повторного нажатия.
+- «Редактируется: Глобальные группы / Группы этого сервера» выбирает, что вы правите. Строка под заголовком показывает, что действует на текущем сервере: собственные группы сервера полностью заменяют глобальные. Неизменённая копия, созданная переключением, удаляется при выходе.
+- В списке участников есть поиск, сортировка по алфавиту с удалением повторов и очистка списка; в «Игроках онлайн» видно, в какой группе уже состоит игрок.
+- Изменения применяются кнопкой «Сохранить» на главном экране (там же видна пометка о несохранённых изменениях) или сразу через `Ctrl+S` во вложенных экранах.
 
-*Схема, не игровой интерфейс. Настройки хранятся локально в config/tab-name-dimmer.json.*
+### Настройки
 
-## Какой JAR нужен
+Экран настроек — через **Mod Menu** (цвета, группы, режимы, HUD, уведомления). Файл `config/tab-name-dimmer.json` (`schemaVersion` 2), атомарная запись с защитой от повреждений; изменения файла, сделанные вручную, подхватываются примерно через секунду:
 
-Текущая ветка готовит кандидат **1.2.4-rc.1** для **Minecraft 26.3**. Он еще не опубликован как релиз. На странице [GitHub Releases](https://github.com/ServChan/tab-name-dimmer/releases) старый **1.0.4** собран под **Minecraft 26.1.2** и в манифесте допускает версии до **26.2** включительно. Это не сборка для 26.3. Файл с пометкой **sources** не устанавливается в игру.
+```json
+{
+  "schemaVersion": 2,
+  "enabled": true,
+  "dimOpacity": 0.3,
+  "displayMode": "ANIMATED_SORT",
+  "activationMode": "HOLD_SHIFT",
+  "afkHandlingMode": "MOVE_TO_END",
+  "globalProfile": {
+    "name": "Global",
+    "groups": [
+      { "name": "Friends", "color": 5635925, "priority": 10, "enabled": true, "members": ["PlayerName", "Clan_*"] }
+    ]
+  }
+}
+```
 
-С JDK 25 выполни на Windows:
+### Установка
 
-~~~powershell
-.\gradlew.bat build
-~~~
+1. **Fabric Loader** `0.19.3+` и **Fabric API** `0.161.0+26.3`.
+2. Скопируйте `tab-name-dimmer-1.2.3.jar` из `build/libs/` в папку `mods/`.
+3. **Mod Menu** `21.0.0` — опционально, открывает экран настроек.
 
-На Linux/macOS: ./gradlew build. Игровой JAR: **build/libs/tab-name-dimmer-1.2.4-rc.1-mc26.3-fabric.jar**.
+**Требования:** Minecraft `26.3` · Java `25` · только клиент.
 
-[Исходники схем PhotoCraft](docs/media/source/) · [MIT](LICENSE) · [Сообщить о проблеме](https://github.com/ServChan/tab-name-dimmer/issues)
+### Сборка
+
+```powershell
+.\gradlew.bat clean build
+```
+
+Готовый JAR: `build/libs/tab-name-dimmer-1.2.3.jar`.
+
+---
+
+## English
+
+### What It Is
+
+`Tab Name Dimmer` (mod id `tabnamedimmer`) is a client-side Fabric mod for Minecraft 26.3 that configures how players appear in the Tab list and HUD: groups (allies, clanmates, rivals, staff), dimming of strangers, list filtering, and world outlines.
+
+### Features
+
+- **Player grouping** into categories with colors and priorities;
+- **Dimming**: softens the names of players not on your tracking list;
+- **3 display modes**: animated Tab sorting, tracked-player filtering, and a separate configurable HUD;
+- **World outlines**: color-coded glow on clanmates/allies within line of sight;
+- **Server isolation**: dedicated group lists per server plus a global friends list;
+- **Notifications**: full or compact `[+]/[-]` messages with independently toggled join/leave sounds;
+- **AFK handling**: keep server-marked AFK players in place, move them to the end, or hide them (vanilla shows at most 80 rows, so "move to end" hands visible slots to active players on a busy server);
+- **Name masks**: `Clan_*` (any text) and `Bot?` (one character) add every matching player to the group;
+- a bounded entity map against memory leaks; no disk I/O on the tick or render paths — config file changes are watched on a background thread and render reads a prepared snapshot and match index; atomic saves with a `.bak` copy that is restored when the main file is corrupt or missing.
+
+### Controls
+
+| Action | Default key | Rebind |
+|---|---|---|
+| Activate Tab Name Dimmer | hold `Shift` (mode configurable); assignable key is `Left Alt` | Options → Controls → Tab Name Dimmer |
+
+The activation mode (hold `Shift`, hold key, or toggle) is chosen in settings. The settings screen opens through **Mod Menu**.
+
+### Groups
+
+- When a player matches several enabled groups, the highest priority wins; on equal priority the group higher in the list wins. Reorder with Move up/Move down and change priority with `-`/`+` (`Shift` steps by 10, clicking the value resets it to 0).
+- `<`/`>` switch groups, Duplicate copies a group with its members, and deleting a group or a server profile needs a second click.
+- "Editing: Global groups / This server's groups" selects what you edit. The line under the title shows what applies on the current server: a server's own groups fully replace the global ones. An unchanged copy created by switching is discarded on exit.
+- The member list has search, A-Z sorting with duplicate removal, and a clear action; Online players shows which group a player is already in.
+- Changes apply with Save on the main screen (which also flags unsaved changes) or immediately with `Ctrl+S` in the nested screens.
+
+### Configuration
+
+The settings screen opens through **Mod Menu** (colors, groups, modes, HUD, notifications). `config/tab-name-dimmer.json` (`schemaVersion` 2), atomic corruption-safe write; manual edits are picked up within about a second — see the JSON above.
+
+### Installation
+
+1. **Fabric Loader** `0.19.3+` and **Fabric API** `0.161.0+26.3`.
+2. Copy `tab-name-dimmer-1.2.3.jar` from `build/libs/` into `mods/`.
+3. **Mod Menu** `21.0.0` — optional, opens the settings screen.
+
+**Requirements:** Minecraft `26.3` · Java `25` · client-only.
+
+### Building
+
+```powershell
+.\gradlew.bat clean build
+```
+
+Output JAR: `build/libs/tab-name-dimmer-1.2.3.jar`.
+
+## Лицензия / License
+
+[MIT](LICENSE). Developed by LTS_Server.

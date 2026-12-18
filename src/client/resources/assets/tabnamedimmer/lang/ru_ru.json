@@ -120,8 +120,5 @@
   "tabnamedimmer.state.unsaved": "Есть несохранённые изменения: «Сохранить» или Esc применит их",
   "tabnamedimmer.section.general": "Основное",
   "tabnamedimmer.section.players": "Игроки в Tab",
-  "tabnamedimmer.section.notifications": "Вход и выход",
-  "tabnamedimmer.accessibility.priority_decrease": "Уменьшить приоритет",
-  "tabnamedimmer.accessibility.priority_increase": "Увеличить приоритет",
-  "tabnamedimmer.accessibility.priority_reset": "Сбросить приоритет с %s на 0"
+  "tabnamedimmer.section.notifications": "Вход и выход"
 }

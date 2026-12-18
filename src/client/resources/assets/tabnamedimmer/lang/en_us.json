@@ -120,8 +120,5 @@
   "tabnamedimmer.state.unsaved": "Unsaved changes: Save or Esc applies them",
   "tabnamedimmer.section.general": "General",
   "tabnamedimmer.section.players": "Players in Tab",
-  "tabnamedimmer.section.notifications": "Join and leave",
-  "tabnamedimmer.accessibility.priority_decrease": "Decrease priority",
-  "tabnamedimmer.accessibility.priority_increase": "Increase priority",
-  "tabnamedimmer.accessibility.priority_reset": "Reset priority from %s to 0"
+  "tabnamedimmer.section.notifications": "Join and leave"
 }

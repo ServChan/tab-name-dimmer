@@ -120,8 +120,5 @@
   "tabnamedimmer.state.unsaved": "Cambios sin guardar: Guardar o Esc los aplica",
   "tabnamedimmer.section.general": "General",
   "tabnamedimmer.section.players": "Jugadores en Tab",
-  "tabnamedimmer.section.notifications": "Entradas y salidas",
-  "tabnamedimmer.accessibility.priority_decrease": "Reducir prioridad",
-  "tabnamedimmer.accessibility.priority_increase": "Aumentar prioridad",
-  "tabnamedimmer.accessibility.priority_reset": "Restablecer la prioridad de %s a 0"
+  "tabnamedimmer.section.notifications": "Entradas y salidas"
 }
