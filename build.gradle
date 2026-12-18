@@ -125,10 +125,8 @@ tasks.register("verifyVersionSync") {
         if (!metadata.contains('\"version\": \"${version}\"')) {
             throw new GradleException("fabric.mod.json must use the Gradle version placeholder")
         }
-        def badgeVersion = java.util.regex.Pattern.quote("Version-${expected}-")
-        def artifactVersion = java.util.regex.Pattern.quote("tab-name-dimmer-${expected}.jar")
-        if (!(readme =~ /(?i)${badgeVersion}/).find()
-                || !(readme =~ /${artifactVersion}/).find()) {
+        def artifact = [archives_base_name, expected, "mc" + minecraft_version, "fabric.jar"].join("-")
+        if (!readme.contains("**" + expected + "**") || !readme.contains(artifact)) {
             throw new GradleException("README.md is not synchronized with mod_version=${expected}")
         }
     }
@@ -178,6 +176,7 @@ java {
 }
 
 jar {
+    archiveFileName = [project.archives_base_name, modVersion, "mc" + project.minecraft_version, "fabric.jar"].join("-")
     from("LICENSE") {
         rename { "${it}_${licenseArchiveName}" }
     }

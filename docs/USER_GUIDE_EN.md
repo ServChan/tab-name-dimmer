@@ -1,6 +1,6 @@
 # Tab Name Dimmer — User Guide
 
-Mod version: 1.2.3 · Minecraft 26.3 · Fabric · client-only
+Mod version: 1.2.4-rc.1 · Minecraft 26.3 · Fabric · client-only
 
 [Русская версия](USER_GUIDE_RU.md)
 
@@ -39,7 +39,7 @@ Groups can be global for every server or specific to one server. The mod runs on
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) `0.19.3` or newer for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) `0.161.0+26.3` or newer into the `mods` folder.
-3. Put `tab-name-dimmer-1.2.3.jar` into `mods` (see [Building](#building-from-source)).
+3. Put `tab-name-dimmer-1.2.4-rc.1-mc26.3-fabric.jar` into `mods` (see [Building](#building-from-source)).
 4. Recommended: [Mod Menu](https://modrinth.com/mod/modmenu) `21.0.0`, which opens the settings.
 
 Java 25 is required.
@@ -83,7 +83,7 @@ The "Groups and profiles" screen.
 | Group transparency | members become see-through in the world |
 | Group priority | the higher one wins when a player is in several groups, and is listed higher in Tab |
 
-- `<` and `>` switch between groups, "Add group" creates one, "Duplicate" copies a group with its members.
+- Select a group in the list on the left. "Add group" creates one; "Duplicate" copies it with its members.
 - "Move up" and "Move down" change the order. With equal priority, the group higher in the list wins.
 - `-` and `+` change the priority (by 10 with Shift); clicking the value resets it to 0.
 - "Delete group" needs a second click.
@@ -229,4 +229,4 @@ cd tab-name-dimmer
 .\gradlew.bat build
 ```
 
-On Linux and macOS use `./gradlew`. The jar is `build/libs/tab-name-dimmer-1.2.3.jar`.
+On Linux and macOS use `./gradlew`. The jar is `build/libs/tab-name-dimmer-1.2.4-rc.1-mc26.3-fabric.jar`.
