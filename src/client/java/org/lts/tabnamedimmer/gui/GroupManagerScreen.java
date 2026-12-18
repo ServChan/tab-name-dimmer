@@ -169,7 +169,8 @@ final class GroupManagerScreen extends FramedScreen {
             sync[0].run();
         }).bounds(0, 0, 20, 20)
                 .createNarration(fallback -> Component.translatable("gui.narrate.button", Component.translatable("tabnamedimmer.accessibility.priority_decrease")))
-                .tooltip(Tooltip.create(Component.translatable("tabnamedimmer.accessibility.priority_decrease").append(". ").append(Component.translatable("tabnamedimmer.tooltip.priority_step"))))
+                .tooltip(Tooltip.create(Component.translatable("tabnamedimmer.accessibility.priority_decrease").append(". ").append(Component.translatable("tabnamedimmer.tooltip.priority_step")),
+                        Component.translatable("tabnamedimmer.tooltip.priority_step")))
                 .build();
         Button value = Button.builder(Component.literal(Integer.toString(group.priority)), button -> {
             group.priority = 0;
@@ -184,7 +185,8 @@ final class GroupManagerScreen extends FramedScreen {
             sync[0].run();
         }).bounds(0, 0, 20, 20)
                 .createNarration(fallback -> Component.translatable("gui.narrate.button", Component.translatable("tabnamedimmer.accessibility.priority_increase")))
-                .tooltip(Tooltip.create(Component.translatable("tabnamedimmer.accessibility.priority_increase").append(". ").append(Component.translatable("tabnamedimmer.tooltip.priority_step"))))
+                .tooltip(Tooltip.create(Component.translatable("tabnamedimmer.accessibility.priority_increase").append(". ").append(Component.translatable("tabnamedimmer.tooltip.priority_step")),
+                        Component.translatable("tabnamedimmer.tooltip.priority_step")))
                 .build();
         sync[0] = () -> {
             value.setMessage(Component.literal(Integer.toString(group.priority)));
