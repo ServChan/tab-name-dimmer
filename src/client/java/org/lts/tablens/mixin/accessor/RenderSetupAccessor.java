@@ -9,5 +9,5 @@ import java.util.Map;
 @Mixin(RenderSetup.class)
 public interface RenderSetupAccessor {
     @Accessor("textures")
-    Map<String, Object> tabNameDimmer$getTextures();
+    Map<String, Object> tablens$getTextures();
 }

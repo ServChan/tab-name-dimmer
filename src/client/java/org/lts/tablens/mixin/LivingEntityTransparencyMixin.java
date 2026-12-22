@@ -20,7 +20,7 @@ public abstract class LivingEntityTransparencyMixin {
             at = @At("HEAD"),
             argsOnly = true
     )
-    private SubmitNodeCollector tabNameDimmer$wrapCollector(SubmitNodeCollector collector, LivingEntityRenderState state) {
+    private SubmitNodeCollector tablens$wrapCollector(SubmitNodeCollector collector, LivingEntityRenderState state) {
         if (!TabLensClient.isActivationActive() || !TabLensClient.isTabListOpen()) {
             return collector;
         }

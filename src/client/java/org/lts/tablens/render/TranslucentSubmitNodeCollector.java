@@ -86,7 +86,7 @@ public class TranslucentSubmitNodeCollector implements SubmitNodeCollector {
     private static Identifier extractTexture(RenderType type) {
         if (type == null) return null;
         Map<String, Object> textures = ((RenderSetupAccessor) (Object)
-                ((RenderTypeAccessor) (Object) type).tabNameDimmer$getState()).tabNameDimmer$getTextures();
+                ((RenderTypeAccessor) (Object) type).tablens$getState()).tablens$getTextures();
         if (textures == null || textures.isEmpty()) {
             return null;
         }
@@ -95,7 +95,7 @@ public class TranslucentSubmitNodeCollector implements SubmitNodeCollector {
             binding = textures.values().iterator().next();
         }
         return binding instanceof TextureBindingAccessor accessor
-                ? accessor.tabNameDimmer$getLocation() : null;
+                ? accessor.tablens$getLocation() : null;
     }
 
     @Override

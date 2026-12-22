@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(RenderType.class)
 public interface RenderTypeAccessor {
     @Accessor("state")
-    RenderSetup tabNameDimmer$getState();
+    RenderSetup tablens$getState();
 }

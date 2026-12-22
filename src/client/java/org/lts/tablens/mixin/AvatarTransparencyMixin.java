@@ -14,7 +14,7 @@ public class AvatarTransparencyMixin {
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V",
             at = @At("RETURN"))
-    private void tabNameDimmer$capturePlayerName(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo ci) {
+    private void tablens$capturePlayerName(Avatar avatar, AvatarRenderState state, float partialTick, CallbackInfo ci) {
         if (avatar instanceof net.minecraft.world.entity.player.Player player) {
             PlayerTransparencyTracker.INSTANCE.put(state.id, player.getGameProfile().name());
         } else if (avatar.getProfile() != null && avatar.getProfile().name().isPresent()) {

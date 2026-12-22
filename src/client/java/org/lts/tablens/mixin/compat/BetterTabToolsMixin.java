@@ -21,7 +21,7 @@ import java.util.stream.Stream;
 public class BetterTabToolsMixin {
 
     @Inject(method = "getPlayerEntries", at = @At("RETURN"), cancellable = true)
-    private static void tabNameDimmer$onGetBetterTabEntries(Minecraft client, boolean ENABLE_MOD, boolean USE_EXAMPLES, int EXAMPLE_AMOUNT, String EXAMPLE_TEXT, Comparator<PlayerInfo> ENTRY_ORDERING, CallbackInfoReturnable<List<PlayerInfo>> cir) {
+    private static void tablens$onGetBetterTabEntries(Minecraft client, boolean ENABLE_MOD, boolean USE_EXAMPLES, int EXAMPLE_AMOUNT, String EXAMPLE_TEXT, Comparator<PlayerInfo> ENTRY_ORDERING, CallbackInfoReturnable<List<PlayerInfo>> cir) {
         List<PlayerInfo> originalList = cir.getReturnValue();
         if (ENABLE_MOD && originalList != null) {
 
@@ -31,7 +31,7 @@ public class BetterTabToolsMixin {
     }
 
     @Inject(method = "getPlayerName", at = @At("RETURN"), cancellable = true)
-    private static void tabNameDimmer$onGetPlayerName(PlayerInfo entry, CallbackInfoReturnable<Component> cir) {
+    private static void tablens$onGetPlayerName(PlayerInfo entry, CallbackInfoReturnable<Component> cir) {
         if (!TabLensClient.isActivationActive()) return;
         if (entry == null || entry.getProfile() == null || entry.getProfile().name() == null) return;
         cir.setReturnValue(PlayerNameStyler.style(cir.getReturnValue(), entry.getProfile().name()));
