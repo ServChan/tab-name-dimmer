@@ -23,4 +23,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = 'tab-name-dimmer'
+rootProject.name = 'TabLens'

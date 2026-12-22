@@ -1,16 +1,44 @@
-<p align="center"><img src="src/client/resources/assets/tabnamedimmer/icon.png" width="96" alt="Tab Name Dimmer icon"></p>
+<p align="center"><img src="src/client/resources/assets/tabnamedimmer/icon.png" width="96" alt="Список игроков с выделенной строкой"></p>
 
-# Tab Name Dimmer
+# TabLens
 
 [![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-brightgreen?style=flat-square&logo=minecraft)](README.md)
 [![Platform](https://img.shields.io/badge/Platform-Fabric-blue?style=flat-square&logo=fabric)](README.md)
 [![Java Target](https://img.shields.io/badge/Java-25-orange?style=flat-square&logo=openjdk)](README.md)
-[![Mod Version](https://img.shields.io/badge/Version-1.2.3-purple?style=flat-square)](README.md)
+[![Mod Version](https://img.shields.io/badge/Version-2.2.1-purple?style=flat-square)](README.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-Client-side Fabric mod that organizes tracked players into global or per-server groups, then dims, filters, sorts, outlines, or shows them in a configurable Tab/HUD view, with an AFK detector and a line-of-sight cache.
+При обновлении **TabLens** оставьте в папке модов только новый JAR. Группы и настройки сохраняются в `config/tab-name-dimmer.json`.
+
+Нажмите **Insert** в игре или откройте настройки через Mod Menu. Справа появится панель, слева останется список. В разделе **Группы** щёлкайте по никам, чтобы добавить или убрать игроков. **Сохранить** применяет изменения, **Esc** закрывает боковую панель без сохранения.
+
+**Tab** показывает всех игроков, которых сервер включил в список. Для длинных списков удерживайте **Tab** и нажимайте **←** или **→**. На панели предпросмотра работает и колесо мыши.
+
+When updating TabLens, keep only the new JAR. Your profiles stay in the same configuration file. Press **Insert** to preview and edit the player list. Select a group and click names to toggle membership. Save to apply, or press **Esc** to discard changes in the side panel. Hold **Tab** and press **Left / Right** to page through the listed players.
 
 **Руководство / User guide:** [Русский](docs/USER_GUIDE_RU.md) · [English](docs/USER_GUIDE_EN.md)
+
+## TabLens в игре
+
+Кадры из локального мира Minecraft 26.3 с тестовым списком на 130 игроков. В примерах показаны сортировка по должности и по группам.
+
+![Список с короткими должностями, кланами и числовым пингом](docs/media/tablens/list.png)
+
+![Новая боковая панель с открытым списком](docs/media/tablens/panel21.png)
+
+Переключатель TabLens сразу показывает [стандартный таб Minecraft](docs/media/tablens/vanilla21.png). Нажмите на значение справа от настройки, чтобы выбрать вариант из списка.
+
+[Палитра и пипетка](docs/media/tablens/palette21.png) · [Участники группы](docs/media/tablens/members21.png)
+
+В разделе **Группы** выберите группу, затем **Ники → Градиент**. Нажмите на левый и правый образцы, чтобы задать начало и конец перехода. Кнопка **⇄** меняет цвета местами. Переход идёт по буквам каждого ника и отдельно по символам собственного тега. Для контура игрока используется первый цвет.
+
+В разделе **Вид** выберите одну из шести тем. Верхний ползунок управляет непрозрачностью всего оформления. При 0% останутся текст и головы игроков. У фона, заголовка, чётных и нечётных строк и рамки есть свои цвета и ползунки. Рамка также задаёт цвет разделителей колонок. Для лучшей читаемости можно включить тень текста. Тема **Стандартная** возвращает исходное оформление.
+
+[Градиент группы](docs/media/tablens/team22.png) · [Настройки темы «Слива»](docs/media/tablens/theme22.png)
+
+Нажмите на образец цвета в разделе «Имена», «Группы» или «Вид». Выберите оттенок, введите HEX или нажмите «Пипетка» и укажите точку на игровом кадре слева. «Применить» возвращает в настройки. «Сохранить» записывает изменения.
+
+[Вторая страница при GUI 320×240](docs/media/tablens/narrow.png) · [Режим с отдельным списком отслеживаемых игроков](docs/media/tablens/focus.png)
 
 <!-- lts-field-kit-art:start -->
 
@@ -32,7 +60,7 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 
 ### Что это
 
-`Tab Name Dimmer` (mod id `tabnamedimmer`) — клиентский Fabric-мод для Minecraft 26.3, настраивающий отображение игроков в списке Tab и на HUD: группы (друзья, соклановцы, враги, модераторы), затемнение незнакомцев, фильтрация списка и подсветка силуэтов в мире.
+`TabLens` (mod id `tabnamedimmer`) — клиентский Fabric-мод для Minecraft 26.3, настраивающий отображение игроков в списке Tab и на HUD: группы (друзья, соклановцы, враги, модераторы), затемнение незнакомцев, фильтрация списка и подсветка силуэтов в мире.
 
 ### Возможности
 
@@ -50,9 +78,9 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 
 | Действие | Клавиша по умолчанию | Переназначение |
 |---|---|---|
-| Активировать Tab Name Dimmer | удержание `Shift` (режим настраивается); назначаемая клавиша — `Left Alt` | Настройки → Управление → Tab Name Dimmer |
+| Активировать TabLens | удержание `Shift` (режим настраивается); назначаемая клавиша — `Left Alt` | Настройки → Управление → TabLens |
 
-Режим активации (удержание `Shift`, удержание клавиши или переключение) выбирается в настройках. Экран настроек — через **Mod Menu**.
+Режим активации (удержание `Shift`, удержание клавиши или переключение) выбирается в настройках. Дополнительные параметры доступны через **Insert → Список → Ещё настройки**.
 
 ### Группы
 
@@ -64,7 +92,7 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 
 ### Настройки
 
-Экран настроек — через **Mod Menu** (цвета, группы, режимы, HUD, уведомления). Файл `config/tab-name-dimmer.json` (`schemaVersion` 2), атомарная запись с защитой от повреждений; изменения файла, сделанные вручную, подхватываются примерно через секунду:
+Дополнительные параметры доступны через **Insert → Список → Ещё настройки** (цвета, группы, режимы, HUD, уведомления). Файл `config/tab-name-dimmer.json` (`schemaVersion` 2), атомарная запись с защитой от повреждений; изменения файла, сделанные вручную, подхватываются примерно через секунду:
 
 ```json
 {
@@ -86,7 +114,7 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 ### Установка
 
 1. **Fabric Loader** `0.19.3+` и **Fabric API** `0.161.0+26.3`.
-2. Скопируйте `tab-name-dimmer-1.2.3.jar` из `build/libs/` в папку `mods/`.
+2. Скопируйте `tablens-2.2.1.jar` из `build/libs/` в папку `mods/`.
 3. **Mod Menu** `21.0.0` — опционально, открывает экран настроек.
 
 **Требования:** Minecraft `26.3` · Java `25` · только клиент.
@@ -97,7 +125,7 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 .\gradlew.bat clean build
 ```
 
-Готовый JAR: `build/libs/tab-name-dimmer-1.2.3.jar`.
+Готовый JAR: `build/libs/tablens-2.2.1.jar`.
 
 ---
 
@@ -105,7 +133,7 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 
 ### What It Is
 
-`Tab Name Dimmer` (mod id `tabnamedimmer`) is a client-side Fabric mod for Minecraft 26.3 that configures how players appear in the Tab list and HUD: groups (allies, clanmates, rivals, staff), dimming of strangers, list filtering, and world outlines.
+`TabLens` (mod id `tabnamedimmer`) is a client-side Fabric mod for Minecraft 26.3 that configures how players appear in the Tab list and HUD: groups (allies, clanmates, rivals, staff), dimming of strangers, list filtering, and world outlines.
 
 ### Features
 
@@ -123,9 +151,9 @@ Client-side Fabric mod that organizes tracked players into global or per-server 
 
 | Action | Default key | Rebind |
 |---|---|---|
-| Activate Tab Name Dimmer | hold `Shift` (mode configurable); assignable key is `Left Alt` | Options → Controls → Tab Name Dimmer |
+| Activate TabLens | hold `Shift` (mode configurable); assignable key is `Left Alt` | Options → Controls → TabLens |
 
-The activation mode (hold `Shift`, hold key, or toggle) is chosen in settings. The settings screen opens through **Mod Menu**.
+The activation mode (hold `Shift`, hold key, or toggle) is chosen in settings. Open advanced settings with **Insert → Layout → Advanced**.
 
 ### Groups
 
@@ -137,12 +165,12 @@ The activation mode (hold `Shift`, hold key, or toggle) is chosen in settings. T
 
 ### Configuration
 
-The settings screen opens through **Mod Menu** (colors, groups, modes, HUD, notifications). `config/tab-name-dimmer.json` (`schemaVersion` 2), atomic corruption-safe write; manual edits are picked up within about a second — see the JSON above.
+Open advanced settings with **Insert → Layout → Advanced** (colors, groups, modes, HUD, notifications). `config/tab-name-dimmer.json` (`schemaVersion` 2), atomic corruption-safe write; manual edits are picked up within about a second — see the JSON above.
 
 ### Installation
 
 1. **Fabric Loader** `0.19.3+` and **Fabric API** `0.161.0+26.3`.
-2. Copy `tab-name-dimmer-1.2.3.jar` from `build/libs/` into `mods/`.
+2. Copy `tablens-2.2.1.jar` from `build/libs/` into `mods/`.
 3. **Mod Menu** `21.0.0` — optional, opens the settings screen.
 
 **Requirements:** Minecraft `26.3` · Java `25` · client-only.
@@ -153,7 +181,7 @@ The settings screen opens through **Mod Menu** (colors, groups, modes, HUD, noti
 .\gradlew.bat clean build
 ```
 
-Output JAR: `build/libs/tab-name-dimmer-1.2.3.jar`.
+Output JAR: `build/libs/tablens-2.2.1.jar`.
 
 ## Лицензия / License
 

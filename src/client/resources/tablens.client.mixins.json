@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.lts.tablens.mixin",
+  "plugin": "org.lts.tablens.mixin.TabLensMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "PlayerTabOverlayMixin",
+    "PlayerTabOverlaySortingMixin",
+    "EntityGlowingMixin",
+    "AvatarTransparencyMixin",
+    "LivingEntityTransparencyMixin",
+    "accessor.RenderTypeAccessor",
+    "accessor.RenderSetupAccessor",
+    "accessor.TextureBindingAccessor",
+    "compat.BetterTabToolsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

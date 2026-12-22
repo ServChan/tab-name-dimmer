@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "tabnamedimmer",
   "version": "${version}",
-  "name": "Tab Name Dimmer",
-  "description": "Organizes tracked players into groups and highlights, filters, sorts, outlines, or shows them in a configurable Tab HUD.",
+  "name": "TabLens",
+  "description": "A responsive player list with live layout controls, compact ranks, group styles and numeric latency.",
   "icon": "assets/tabnamedimmer/icon.png",
   "authors": [
     "LTS_Server"
@@ -12,15 +12,15 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "org.lts.tabnamedimmer.TabNameDimmerClient"
+      "org.lts.tablens.TabLensClient"
     ],
     "modmenu": [
-      "org.lts.tabnamedimmer.compat.TabNameDimmerModMenu"
+      "org.lts.tablens.compat.TabLensModMenu"
     ]
   },
   "mixins": [
     {
-      "config": "tabnamedimmer.client.mixins.json",
+      "config": "tablens.client.mixins.json",
       "environment": "client"
     }
   ],

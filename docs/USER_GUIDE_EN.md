@@ -1,6 +1,6 @@
-# Tab Name Dimmer — User Guide
+# TabLens — User Guide
 
-Mod version: 1.2.3 · Minecraft 26.3 · Fabric · client-only
+Mod version: 2.2.1 · Minecraft 26.3 · Fabric · client-only
 
 [Русская версия](USER_GUIDE_RU.md)
 
@@ -24,7 +24,7 @@ Mod version: 1.2.3 · Minecraft 26.3 · Fabric · client-only
 
 ## What the mod does
 
-On big servers the player list (`Tab`) holds dozens of names, and the ones you care about — friends, clan mates, enemies or moderators — are hard to find. Tab Name Dimmer sorts players into your own groups:
+On big servers the player list (`Tab`) holds dozens of names, and the ones you care about — friends, clan mates, enemies or moderators — are hard to find. TabLens sorts players into your own groups:
 
 - it **dims** everyone outside your groups and **moves** tracked players to the top;
 - it can **show only tracked players** or put them in a separate compact list on screen;
@@ -39,17 +39,31 @@ Groups can be global for every server or specific to one server. The mod runs on
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/) `0.19.3` or newer for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) `0.161.0+26.3` or newer into the `mods` folder.
-3. Put `tab-name-dimmer-1.2.3.jar` into `mods` (see [Building](#building-from-source)).
+3. Put `tablens-2.2.1.jar` into `mods` (see [Building](#building-from-source)).
 4. Recommended: [Mod Menu](https://modrinth.com/mod/modmenu) `21.0.0`, which opens the settings.
 
 Java 25 is required.
 
 ## Getting started
 
-1. Open **Mod Menu → Tab Name Dimmer → settings icon**.
+When updating TabLens, replace the previous JAR. Your settings carry over. Open **Insert** or **Mod Menu → TabLens → settings icon**. A live list appears in game, with a 130-player sample in the main menu.
+
+- **Layout** controls server, name, latency, group, rank or tag sorting, reverse order, rows, columns, scale (75–150%) and ping. Hold Tab and use Left / Right to turn pages. Scroll over the preview or use Page Up / Page Down. Turn TabLens off to preview the original list immediately, including the Minecraft limit of 80 players.
+- **Names** controls staff abbreviations, tags, icons, faces, header, footer and name color. Turn Color off to use server colors or enter #RRGGBB.
+- **Groups** lets you select a group by clicking its name or create one with +. Click a player in the preview to toggle an exact name. Edit masks under Members. Leave the tag or icon blank to inherit, enter - to hide it or type replacement text.
+
+Under **Groups**, select a group and choose **Names → Gradient**. Click the two swatches to set the start and end colors. Press **⇄** to swap them. The gradient runs across each name and separately across the custom tag. Player outlines use the first color.
+
+Under **Style**, pick one of six presets. The top slider adjusts overall opacity. At 0% the text and player faces remain visible. Set the color and opacity of the background, header, odd and even rows, and border separately. The border also controls the column dividers. Turn on text shadows for readability or select **Default** to restore the original style.
+
+Click the swatch under Names, Groups or Style to open the color picker. Choose a hue, adjust saturation and brightness, or enter a hex value. Use Eyedropper and click a pixel in the list or game world on the left. Apply updates the draft, and Cancel restores the original color and switch.
+
+Save or Ctrl+S applies the side panel draft. Esc or Cancel discards it. Nested editors return to the draft. Previous activation, AFK and HUD controls are under Layout → Advanced. All three new shortcuts can be rebound.
+
+1. Select the Groups tab.
 2. Press "Groups and profiles". A green "Default" group is already there.
 3. Rename it, say to "Friends", and pick a colour.
-4. Press "Edit members" and type names. Or open "Online players" and add people with a click.
+4. Open Members to type names and patterns or select players under Online.
 5. Press Save on the main screen.
 6. On a server open the player list (`Tab`) and hold `Shift`: friends move to the top, everyone else is dimmed.
 
@@ -63,7 +77,7 @@ The mod does not change the list all the time, only while the effect is **active
 | Hold custom key | active while your own key is held |
 | Custom key toggle | one press turns it on, the next turns it off |
 
-The custom key is set in **Options → Controls → Tab Name Dimmer** (left Alt by default).
+The custom key is set in **Options → Controls → TabLens** (left Alt by default).
 
 Dimming and sorting work in the `Tab` list. Outlines and transparency in the world also work only while the `Tab` list is open and the effect is active.
 
@@ -90,12 +104,12 @@ The "Groups and profiles" screen.
 
 ### Members
 
-"Edit members" opens the group's name list.
+Select Members under Groups. Click players in the live list or use the panel on the right.
 
-- Type names one at a time and press Add.
+- Enter a name and press + or Enter. Click an entry to edit it and confirm with the check mark. Press − to remove a name.
 - **Masks:** `*` matches any text, `?` one character. `Clan_*` adds everyone whose name starts with `Clan_`, `Bot?` matches `Bot1`, `BotA` and so on.
-- Search by name, "Sort A-Z" (sorts and removes duplicates), "Clear list".
-- "Online players" lists everyone on the server and shows which group a player is already in, or whether a mask matches them.
+- Search filters the current tab. Scroll over the panel to page through members. Open … for sorting, import, export and clearing with confirmation.
+- Hover over a name under Online to see ping, group or a matching pattern.
 - Name case is ignored while Case sensitive is off.
 
 ### Global groups and server groups
@@ -149,7 +163,7 @@ AFK icon codes: the server resource pack's AFK icon, as a code (`A416`, `U+A416`
 
 ## Compact HUD
 
-The "Compact HUD" button on the main screen. Used by the Separate compact list mode.
+Open Layout → Advanced → Compact HUD. Used by the Separate compact list mode.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -224,9 +238,9 @@ Example:
 JDK 25 is required.
 
 ```powershell
-git clone https://github.com/ServChan/tab-name-dimmer.git
-cd tab-name-dimmer
+git clone https://github.com/ServChan/tab-name-dimmer.git TabLens
+cd TabLens
 .\gradlew.bat build
 ```
 
-On Linux and macOS use `./gradlew`. The jar is `build/libs/tab-name-dimmer-1.2.3.jar`.
+On Linux and macOS use `./gradlew`. The jar is `build/libs/tablens-2.2.1.jar`.

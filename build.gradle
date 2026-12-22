@@ -126,7 +126,7 @@ tasks.register("verifyVersionSync") {
             throw new GradleException("fabric.mod.json must use the Gradle version placeholder")
         }
         def badgeVersion = java.util.regex.Pattern.quote("Version-${expected}-")
-        def artifactVersion = java.util.regex.Pattern.quote("tab-name-dimmer-${expected}.jar")
+        def artifactVersion = java.util.regex.Pattern.quote("${project.archives_base_name}-${expected}.jar")
         if (!(readme =~ /(?i)${badgeVersion}/).find()
                 || !(readme =~ /${artifactVersion}/).find()) {
             throw new GradleException("README.md is not synchronized with mod_version=${expected}")
